@@ -49,7 +49,7 @@
         <panes>
             <TitledPane fx:id="panelEntrevistas" text="Entrevistas">
                 <VBox spacing="8.0">
-                    <TableView fx:id="tablaEntrevistas" prefHeight="180.0">
+                    <TableView fx:id="tablaEntrevistas" accessibleText="Entrevistas de la candidatura" prefHeight="180.0">
                         <placeholder>
                             <Label text="Todavía no hay entrevistas para esta candidatura."/>
                         </placeholder>
@@ -64,17 +64,17 @@
                         </columnResizePolicy>
                     </TableView>
                     <HBox spacing="8.0">
-                        <Button fx:id="btnBorrarEntrevista" text="Borrar" onAction="#borrarEntrevista"
+                        <Button fx:id="btnBorrarEntrevista" accessibleText="Borrar entrevista" text="Borrar" onAction="#borrarEntrevista"
                                 styleClass="boton-peligro"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="btnEditarEntrevista" text="Editar" onAction="#editarEntrevista"/>
+                        <Button fx:id="btnEditarEntrevista" accessibleText="Editar entrevista" text="Editar" onAction="#editarEntrevista"/>
                         <Button text="+ Añadir entrevista" onAction="#nuevaEntrevista" styleClass="boton-principal"/>
                     </HBox>
                 </VBox>
             </TitledPane>
             <TitledPane fx:id="panelNotas" text="Notas">
                 <VBox spacing="8.0">
-                    <TableView fx:id="tablaNotas" prefHeight="130.0">
+                    <TableView fx:id="tablaNotas" accessibleText="Notas de la candidatura" prefHeight="130.0">
                         <placeholder>
                             <Label text="Todavía no hay notas. Escribe la primera aquí abajo."/>
                         </placeholder>
@@ -87,9 +87,9 @@
                         </columnResizePolicy>
                     </TableView>
                     <Label fx:id="lblNota" text="Nueva nota"/>
-                    <TextArea fx:id="txtNota" prefRowCount="2" wrapText="true" promptText="Escribe una nota..."/>
+                    <TextArea fx:id="txtNota" accessibleText="Texto de la nota" prefRowCount="2" wrapText="true" promptText="Escribe una nota..."/>
                     <HBox spacing="8.0">
-                        <Button fx:id="btnBorrarNota" text="Borrar" onAction="#borrarNota" styleClass="boton-peligro"/>
+                        <Button fx:id="btnBorrarNota" accessibleText="Borrar nota" text="Borrar" onAction="#borrarNota" styleClass="boton-peligro"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Button fx:id="btnCancelarNota" text="Cancelar edición" onAction="#limpiarNota"/>
                         <Button fx:id="btnGuardarNota" text="Guardar nota" onAction="#guardarNota" styleClass="boton-principal"/>
@@ -97,7 +97,7 @@
                 </VBox>
             </TitledPane>
             <TitledPane fx:id="panelContactos" text="Contactos en la empresa">
-                <TableView fx:id="tablaContactos" prefHeight="180.0">
+                <TableView fx:id="tablaContactos" accessibleText="Contactos en la empresa" prefHeight="180.0">
                     <placeholder>
                         <Label text="No tienes contactos en esta empresa. Añádelos en la pantalla Contactos."/>
                     </placeholder>

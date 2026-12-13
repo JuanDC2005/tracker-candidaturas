@@ -27,16 +27,16 @@
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
         <Label text="Puesto *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtTitulo" promptText="Ej: Desarrollador Java" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <TextField fx:id="txtTitulo" accessibleText="Puesto, obligatorio" promptText="Ej: Desarrollador Java" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
         <Label text="Empresa *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cbEmpresa" maxWidth="Infinity" promptText="Elige la empresa"
+        <ComboBox fx:id="cbEmpresa" accessibleText="Empresa, obligatorio" maxWidth="Infinity" promptText="Elige la empresa"
                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
         <Label text="Salario (€)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtSalario" promptText="Ej: 24000" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <TextField fx:id="txtSalario" accessibleText="Salario en euros" promptText="Ej: 24000" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
         <Label text="Enlace" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtEnlace" promptText="https://..." GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <TextField fx:id="txtEnlace" accessibleText="Enlace de la oferta" promptText="https://..." GridPane.rowIndex="3" GridPane.columnIndex="1"/>
         <Label text="Descripción" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-        <TextArea fx:id="txtDescripcion" prefRowCount="3" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <TextArea fx:id="txtDescripcion" accessibleText="Descripción" prefRowCount="3" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
     </GridPane>
 
     <Label text="Sigue el progreso" styleClass="subtitulo"/>
@@ -46,14 +46,14 @@
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
         <Label text="Estado *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <ComboBox fx:id="cbEstado" accessibleText="Estado, obligatorio" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
         <Label text="Fecha" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <DatePicker fx:id="dpFecha" accessibleText="Fecha de postulación" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
     </GridPane>
 
     <Label fx:id="lblError" styleClass="texto-error" wrapText="true"/>
     <HBox spacing="8.0" alignment="CENTER_RIGHT">
-        <Button text="Cancelar" onAction="#cancelar" cancelButton="true"/>
-        <Button text="Guardar" onAction="#guardar" styleClass="boton-principal" defaultButton="true"/>
+        <Button text="_Cancelar" onAction="#cancelar" cancelButton="true"/>
+        <Button text="_Guardar" onAction="#guardar" styleClass="boton-principal" defaultButton="true"/>
     </HBox>
 </VBox>

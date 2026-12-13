@@ -29,7 +29,7 @@
                     <Label text="Seguimiento de todas tus ofertas" styleClass="subtitulo"/>
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button text="Importar CSV" onAction="#importarCsv"/>
+                <Button text="_Importar CSV" onAction="#importarCsv"/>
             </HBox>
 
             <!-- Tarjetas de resumen (KPIs) -->
@@ -54,18 +54,18 @@
 
             <!-- Filtros -->
             <HBox spacing="8.0" alignment="CENTER_LEFT">
-                <TextField fx:id="txtBuscar" promptText="Buscar puesto..." HBox.hgrow="ALWAYS"/>
-                <ComboBox fx:id="cbEmpresa" promptText="Empresa" prefWidth="140.0"/>
-                <ComboBox fx:id="cbEstado" promptText="Estado" prefWidth="120.0"/>
-                <TextField fx:id="txtSalarioMin" promptText="Salario mín." prefWidth="95.0"/>
-                <DatePicker fx:id="dpDesde" promptText="Desde" prefWidth="120.0"/>
-                <DatePicker fx:id="dpHasta" promptText="Hasta" prefWidth="120.0"/>
-                <Button text="Limpiar" onAction="#limpiarFiltros"/>
+                <TextField fx:id="txtBuscar" accessibleText="Buscar por puesto" promptText="Buscar puesto..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="cbEmpresa" accessibleText="Filtrar por empresa" promptText="Empresa" prefWidth="140.0"/>
+                <ComboBox fx:id="cbEstado" accessibleText="Filtrar por estado" promptText="Estado" prefWidth="120.0"/>
+                <TextField fx:id="txtSalarioMin" accessibleText="Filtrar por salario mínimo" promptText="Salario mín." prefWidth="95.0"/>
+                <DatePicker fx:id="dpDesde" accessibleText="Fecha desde" promptText="Desde" prefWidth="120.0"/>
+                <DatePicker fx:id="dpHasta" accessibleText="Fecha hasta" promptText="Hasta" prefWidth="120.0"/>
+                <Button text="_Limpiar" minWidth="70.0" onAction="#limpiarFiltros"/>
             </HBox>
         </VBox>
     </top>
     <center>
-        <TableView fx:id="tablaOfertas">
+        <TableView fx:id="tablaOfertas" accessibleText="Tabla de candidaturas">
             <placeholder>
                 <Label text="No hay candidaturas. Pulsa 'Importar CSV' para cargar datos."/>
             </placeholder>
@@ -86,11 +86,11 @@
             <BorderPane.margin>
                 <Insets top="12.0"/>
             </BorderPane.margin>
-            <Button fx:id="btnBorrar" text="Borrar" onAction="#borrarOferta" styleClass="boton-peligro" disable="true"/>
+            <Button fx:id="btnBorrar" text="_Borrar" onAction="#borrarOferta" styleClass="boton-peligro" disable="true"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="btnDetalle" text="Ver detalle" onAction="#verDetalle" disable="true"/>
-            <Button fx:id="btnEditar" text="Editar" onAction="#editarOferta" disable="true"/>
-            <Button text="+ Nueva candidatura" onAction="#nuevaOferta" styleClass="boton-principal"/>
+            <Button fx:id="btnDetalle" text="_Ver detalle" onAction="#verDetalle" disable="true"/>
+            <Button fx:id="btnEditar" text="E_ditar" onAction="#editarOferta" disable="true"/>
+            <Button text="+ _Nueva candidatura" onAction="#nuevaOferta" styleClass="boton-principal"/>
         </HBox>
     </bottom>
 </BorderPane>

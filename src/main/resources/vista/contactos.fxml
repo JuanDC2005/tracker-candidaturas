@@ -30,7 +30,7 @@
         </VBox>
     </top>
     <center>
-        <TableView fx:id="tablaContactos">
+        <TableView fx:id="tablaContactos" accessibleText="Tabla de contactos">
             <placeholder>
                 <Label text="Todavía no hay contactos. Añade el primero en el formulario."/>
             </placeholder>
@@ -61,28 +61,28 @@
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
                 <Label text="Nombre *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtNombre" promptText="Ej: Ana López" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtNombre" accessibleText="Nombre del contacto, obligatorio" promptText="Ej: Ana López" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                 <Label text="Email *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtEmail" promptText="ana@empresa.com" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtEmail" accessibleText="Email, obligatorio" promptText="ana@empresa.com" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
                 <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtTelefono" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtTelefono" accessibleText="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                 <Label text="Empresa *" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbEmpresa" maxWidth="Infinity" promptText="Elige la empresa"
+                <ComboBox fx:id="cbEmpresa" accessibleText="Empresa, obligatorio" maxWidth="Infinity" promptText="Elige la empresa"
                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                 <Label text="Puesto" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtPuesto" promptText="Ej: Recursos Humanos" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtPuesto" accessibleText="Puesto" promptText="Ej: Recursos Humanos" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                 <Label text="Contactado" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <DatePicker fx:id="dpFecha" accessibleText="Fecha del último contacto" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
                 <Label text="Notas" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-                <TextArea fx:id="txtNotas" prefRowCount="3" wrapText="true" promptText="Cómo os conocisteis..."
+                <TextArea fx:id="txtNotas" accessibleText="Notas del contacto" prefRowCount="3" wrapText="true" promptText="Cómo os conocisteis..."
                           GridPane.rowIndex="6" GridPane.columnIndex="1"/>
             </GridPane>
             <Label fx:id="lblError" styleClass="texto-error" wrapText="true"/>
             <HBox spacing="8.0">
-                <Button text="Nuevo" onAction="#nuevo"/>
-                <Button text="Guardar" onAction="#guardar" styleClass="boton-principal" defaultButton="true"/>
+                <Button text="_Nuevo" onAction="#nuevo"/>
+                <Button text="_Guardar" onAction="#guardar" styleClass="boton-principal" defaultButton="true"/>
             </HBox>
-            <Button fx:id="btnBorrar" text="Borrar contacto" onAction="#borrar" styleClass="boton-peligro"
+            <Button fx:id="btnBorrar" text="_Borrar contacto" onAction="#borrar" styleClass="boton-peligro"
                     maxWidth="Infinity"/>
         </VBox>
     </right>

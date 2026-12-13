@@ -26,7 +26,7 @@
         </VBox>
     </top>
     <center>
-        <TableView fx:id="tablaEmpresas">
+        <TableView fx:id="tablaEmpresas" accessibleText="Tabla de empresas">
             <columns>
                 <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180.0"/>
                 <TableColumn fx:id="colSector" text="Sector" prefWidth="130.0"/>
@@ -49,17 +49,17 @@
             </padding>
             <Label fx:id="lblFormulario" text="Nueva empresa" styleClass="subtitulo"/>
             <Label text="Nombre *"/>
-            <TextField fx:id="txtNombre" promptText="Ej: Indra"/>
+            <TextField fx:id="txtNombre" accessibleText="Nombre de la empresa, obligatorio" promptText="Ej: Indra"/>
             <Label text="Sector"/>
-            <ComboBox fx:id="cbSector" editable="true" maxWidth="Infinity" promptText="Elige o escribe"/>
+            <ComboBox fx:id="cbSector" accessibleText="Sector" editable="true" maxWidth="Infinity" promptText="Elige o escribe"/>
             <Label text="Web"/>
-            <TextField fx:id="txtWeb" promptText="https://..."/>
+            <TextField fx:id="txtWeb" accessibleText="Página web" promptText="https://..."/>
             <Label fx:id="lblError" styleClass="texto-error" wrapText="true"/>
             <HBox spacing="8.0">
-                <Button text="Nuevo" onAction="#nuevo"/>
-                <Button text="Guardar" onAction="#guardar" styleClass="boton-principal" defaultButton="true"/>
+                <Button text="_Nuevo" onAction="#nuevo"/>
+                <Button text="_Guardar" onAction="#guardar" styleClass="boton-principal" defaultButton="true"/>
             </HBox>
-            <Button fx:id="btnBorrar" text="Borrar empresa" onAction="#borrar" styleClass="boton-peligro"
+            <Button fx:id="btnBorrar" text="_Borrar empresa" onAction="#borrar" styleClass="boton-peligro"
                     maxWidth="Infinity" disable="true"/>
         </VBox>
     </right>

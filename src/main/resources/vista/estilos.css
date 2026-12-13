@@ -139,3 +139,11 @@
     -fx-font-size: 15px;
     -fx-text-fill: #475569;
 }
+
+/* Accesibilidad: el boton que tiene el foco del teclado se marca con un borde */
+.boton-menu:focus-visible, .boton-principal:focus-visible, .boton-peligro:focus-visible {
+    -fx-border-color: #F59E0B;
+    -fx-border-width: 2;
+    -fx-border-insets: -2;
+    -fx-border-radius: 6;
+}

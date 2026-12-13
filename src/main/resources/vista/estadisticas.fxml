@@ -43,7 +43,7 @@
     </top>
     <center>
         <HBox spacing="12.0">
-            <BarChart fx:id="graficoEmpresas" title="Ofertas por empresa" legendVisible="false" animated="false"
+            <BarChart fx:id="graficoEmpresas" accessibleText="Gráfico de barras con las ofertas por empresa" title="Ofertas por empresa" legendVisible="false" animated="false"
                       prefWidth="400.0" minHeight="180.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
                 <xAxis>
                     <CategoryAxis/>
@@ -52,7 +52,7 @@
                     <NumberAxis autoRanging="false" minorTickVisible="false"/>
                 </yAxis>
             </BarChart>
-            <BarChart fx:id="graficoMeses" title="Ofertas por mes" legendVisible="false" animated="false"
+            <BarChart fx:id="graficoMeses" accessibleText="Gráfico de barras con las ofertas por mes" title="Ofertas por mes" legendVisible="false" animated="false"
                       prefWidth="400.0" minHeight="180.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
                 <xAxis>
                     <CategoryAxis/>
@@ -64,7 +64,7 @@
         </HBox>
     </center>
     <bottom>
-        <TableView fx:id="tablaEstados" prefHeight="130.0" minHeight="130.0">
+        <TableView fx:id="tablaEstados" accessibleText="Ofertas y porcentaje de cada estado" prefHeight="130.0" minHeight="130.0">
             <BorderPane.margin>
                 <Insets top="15.0"/>
             </BorderPane.margin>

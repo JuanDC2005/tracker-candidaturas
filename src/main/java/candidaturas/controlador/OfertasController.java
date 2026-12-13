@@ -20,6 +20,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyCode;
 import javafx.stage.FileChooser;
 
 import java.io.File;
@@ -99,6 +100,12 @@ public class OfertasController {
         // Doble clic en una fila para ver el detalle
         tablaOfertas.setOnMouseClicked(e -> {
             if (e.getClickCount() == 2) {
+                verDetalle();
+            }
+        });
+        // Con el teclado, Enter abre el detalle de la fila seleccionada
+        tablaOfertas.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ENTER && tablaOfertas.getSelectionModel().getSelectedItem() != null) {
                 verDetalle();
             }
         });
