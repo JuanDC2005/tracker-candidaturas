@@ -1,6 +1,5 @@
 package candidaturas;
 
-import candidaturas.bd.Conexion;
 import candidaturas.bd.HibernateUtil;
 import jakarta.persistence.PersistenceException;
 import javafx.application.Application;
@@ -10,7 +9,6 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 /**
  * Clase principal de la aplicacion JavaFX (v3.0).
@@ -35,16 +33,15 @@ public class App extends Application {
     }
 
     /**
-     * Conecta con MySQL y crea las tablas que falten.
+     * Conecta con MySQL. Hibernate crea las tablas que falten.
      *
      * @return false si no se ha podido conectar (se avisa al usuario)
      */
     private boolean prepararBaseDeDatos() {
         try {
             HibernateUtil.getSessionFactory();
-            Conexion.crearTablas();
             return true;
-        } catch (PersistenceException | IllegalStateException | SQLException e) {
+        } catch (PersistenceException | IllegalStateException e) {
             Alert alerta = new Alert(Alert.AlertType.ERROR,
                     "Comprueba que Docker está abierto y ejecuta \"docker compose up -d\" en la carpeta del proyecto.");
             alerta.setHeaderText("No se puede conectar con la base de datos");

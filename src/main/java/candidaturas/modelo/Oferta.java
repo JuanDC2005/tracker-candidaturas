@@ -45,6 +45,10 @@ public class Oferta {
 
     private Double salario;
 
+    /** Entrevistas de la oferta. Si se borra la oferta se borran tambien. */
+    @OneToMany(mappedBy = "oferta", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Entrevista> entrevistas = new ArrayList<>();
+
     /** Notas de la oferta. Con cascade ALL se guardan y se borran junto con ella. */
     @OneToMany(mappedBy = "oferta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Nota> notas = new ArrayList<>();
@@ -71,6 +75,7 @@ public class Oferta {
     public String getEnlace() { return enlace; }
     public String getDescripcion() { return descripcion; }
     public Double getSalario() { return salario; }
+    public List<Entrevista> getEntrevistas() { return entrevistas; }
     public List<Nota> getNotas() { return notas; }
 
     public void setId(Integer id) { this.id = id; }

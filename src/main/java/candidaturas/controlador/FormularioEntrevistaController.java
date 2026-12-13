@@ -2,6 +2,8 @@ package candidaturas.controlador;
 
 import candidaturas.dao.EntrevistaDAO;
 import candidaturas.modelo.Entrevista;
+import candidaturas.modelo.Oferta;
+import jakarta.persistence.PersistenceException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,7 +17,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 /**
  * Controlador del formulario de alta y edicion de entrevistas.
@@ -32,7 +33,7 @@ public class FormularioEntrevistaController {
 
     private final EntrevistaDAO entrevistaDAO = new EntrevistaDAO();
 
-    private int idOferta;
+    private Oferta oferta;
     /** Entrevista que se edita, o null si es nueva. */
     private Entrevista entrevista;
     private boolean guardado = false;
@@ -41,17 +42,17 @@ public class FormularioEntrevistaController {
      * Abre el formulario en una ventana modal y espera a que se cierre.
      *
      * @param padre      ventana desde la que se abre
-     * @param idOferta   oferta a la que pertenece la entrevista
+     * @param oferta     oferta a la que pertenece la entrevista
      * @param entrevista entrevista a editar, o null para crear una nueva
      * @return true si se ha guardado algo
      */
-    public static boolean abrir(Window padre, int idOferta, Entrevista entrevista) {
+    public static boolean abrir(Window padre, Oferta oferta, Entrevista entrevista) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     FormularioEntrevistaController.class.getResource("/vista/formulario-entrevista.fxml"));
             Parent raiz = loader.load();
             FormularioEntrevistaController controlador = loader.getController();
-            controlador.setDatos(idOferta, entrevista);
+            controlador.setDatos(oferta, entrevista);
 
             Scene scene = new Scene(raiz);
             scene.getStylesheets().addAll(padre.getScene().getStylesheets());
@@ -76,8 +77,8 @@ public class FormularioEntrevistaController {
         cbResultado.setValue("pendiente");
     }
 
-    private void setDatos(int idOferta, Entrevista entrevista) {
-        this.idOferta = idOferta;
+    private void setDatos(Oferta oferta, Entrevista entrevista) {
+        this.oferta = oferta;
         this.entrevista = entrevista;
         if (entrevista != null) {
             lblTitulo.setText("Editar entrevista");
@@ -101,7 +102,7 @@ public class FormularioEntrevistaController {
 
         try {
             if (entrevista == null) {
-                Entrevista nueva = new Entrevista(null, idOferta, dpFecha.getValue(), cbTipo.getValue(),
+                Entrevista nueva = new Entrevista(oferta, dpFecha.getValue(), cbTipo.getValue(),
                         txtNotas.getText(), cbResultado.getValue());
                 entrevistaDAO.insertar(nueva);
             } else {
@@ -113,7 +114,7 @@ public class FormularioEntrevistaController {
             }
             guardado = true;
             cerrar();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             lblError.setText("Error al guardar: " + e.getMessage());
         }
     }

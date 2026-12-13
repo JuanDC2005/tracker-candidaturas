@@ -121,7 +121,7 @@ public class OfertaDAO {
     }
 
     /**
-     * Borra una oferta. Sus entrevistas se borran con ella por el ON DELETE CASCADE.
+     * Borra una oferta. Sus entrevistas y sus notas se borran con ella por el cascade.
      *
      * @param id id de la oferta
      */

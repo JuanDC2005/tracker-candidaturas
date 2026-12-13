@@ -29,7 +29,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -181,14 +180,14 @@ public class DetalleOfertaController {
         try {
             entrevistas.setAll(entrevistaDAO.listarPorOferta(oferta.getId()));
             panelEntrevistas.setText("Entrevistas (" + entrevistas.size() + ")");
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se pudieron cargar las entrevistas", e.getMessage());
         }
     }
 
     @FXML
     private void nuevaEntrevista() {
-        if (FormularioEntrevistaController.abrir(ventana(), oferta.getId(), null)) {
+        if (FormularioEntrevistaController.abrir(ventana(), oferta, null)) {
             cargarEntrevistas();
         }
     }
@@ -196,7 +195,7 @@ public class DetalleOfertaController {
     @FXML
     private void editarEntrevista() {
         Entrevista seleccionada = tablaEntrevistas.getSelectionModel().getSelectedItem();
-        if (seleccionada != null && FormularioEntrevistaController.abrir(ventana(), oferta.getId(), seleccionada)) {
+        if (seleccionada != null && FormularioEntrevistaController.abrir(ventana(), oferta, seleccionada)) {
             cargarEntrevistas();
         }
     }
@@ -215,7 +214,7 @@ public class DetalleOfertaController {
         try {
             entrevistaDAO.borrar(seleccionada.getId());
             cargarEntrevistas();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se pudo borrar la entrevista", e.getMessage());
         }
     }
