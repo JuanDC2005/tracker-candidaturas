@@ -1,7 +1,9 @@
 package candidaturas.controlador;
 
+import candidaturas.dao.ContactoDAO;
 import candidaturas.dao.EntrevistaDAO;
 import candidaturas.dao.NotaDAO;
+import candidaturas.modelo.Contacto;
 import candidaturas.modelo.Entrevista;
 import candidaturas.modelo.Nota;
 import candidaturas.modelo.Oferta;
@@ -34,7 +36,7 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * Controlador de la ventana de detalle de una candidatura.
- * Muestra todos los datos de la oferta, sus entrevistas y sus notas.
+ * Muestra todos los datos de la oferta, sus entrevistas, sus notas y los contactos de la empresa.
  */
 public class DetalleOfertaController {
 
@@ -69,10 +71,19 @@ public class DetalleOfertaController {
     @FXML private Button btnCancelarNota;
     @FXML private Button btnBorrarNota;
 
+    @FXML private TitledPane panelContactos;
+    @FXML private TableView<Contacto> tablaContactos;
+    @FXML private TableColumn<Contacto, String> colNombreContacto;
+    @FXML private TableColumn<Contacto, String> colPuestoContacto;
+    @FXML private TableColumn<Contacto, String> colEmailContacto;
+    @FXML private TableColumn<Contacto, String> colTelefonoContacto;
+
     private final EntrevistaDAO entrevistaDAO = new EntrevistaDAO();
     private final ObservableList<Entrevista> entrevistas = FXCollections.observableArrayList();
     private final NotaDAO notaDAO = new NotaDAO();
     private final ObservableList<Nota> notas = FXCollections.observableArrayList();
+    private final ContactoDAO contactoDAO = new ContactoDAO();
+    private final ObservableList<Contacto> contactos = FXCollections.observableArrayList();
 
     private Oferta oferta;
 
@@ -127,6 +138,7 @@ public class DetalleOfertaController {
         });
 
         prepararNotas();
+        prepararContactos();
         acordeon.setExpandedPane(panelEntrevistas);
     }
 
@@ -155,6 +167,15 @@ public class DetalleOfertaController {
         });
     }
 
+    private void prepararContactos() {
+        colNombreContacto.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colPuestoContacto.setCellValueFactory(new PropertyValueFactory<>("puesto"));
+        colEmailContacto.setCellValueFactory(new PropertyValueFactory<>("email"));
+        colTelefonoContacto.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        tablaContactos.setItems(contactos);
+        panelContactos.textProperty().bind(Bindings.size(contactos).asString("Contactos en la empresa (%d)"));
+    }
+
     private void setOferta(Oferta oferta) {
         this.oferta = oferta;
 
@@ -170,6 +191,7 @@ public class DetalleOfertaController {
 
         cargarEntrevistas();
         cargarNotas();
+        cargarContactos();
     }
 
     private String textoOGuion(String texto) {
@@ -224,6 +246,14 @@ public class DetalleOfertaController {
             notas.setAll(notaDAO.listarPorOferta(oferta.getId()));
         } catch (PersistenceException e) {
             mostrarError("No se pudieron cargar las notas", e.getMessage());
+        }
+    }
+
+    private void cargarContactos() {
+        try {
+            contactos.setAll(contactoDAO.listarPorEmpresa(oferta.getEmpresa().getId()));
+        } catch (PersistenceException e) {
+            mostrarError("No se pudieron cargar los contactos", e.getMessage());
         }
     }
 

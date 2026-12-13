@@ -145,7 +145,7 @@ public class EmpresasController {
             nuevo();
         } catch (PersistenceException e) {
             mostrarError("No se puede borrar la empresa",
-                    "Tiene candidaturas asociadas. Borra primero sus candidaturas.");
+                    "Tiene candidaturas o contactos asociados. Bórralos primero.");
         }
     }
 

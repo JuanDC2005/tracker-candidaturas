@@ -29,6 +29,9 @@ public class PrincipalController {
     private Button btnEmpresas;
 
     @FXML
+    private Button btnContactos;
+
+    @FXML
     private Button btnEstadisticas;
 
     /**
@@ -47,6 +50,11 @@ public class PrincipalController {
     @FXML
     private void mostrarEmpresas() {
         mostrarVista("/vista/empresas.fxml", btnEmpresas);
+    }
+
+    @FXML
+    private void mostrarContactos() {
+        mostrarVista("/vista/contactos.fxml", btnContactos);
     }
 
     @FXML

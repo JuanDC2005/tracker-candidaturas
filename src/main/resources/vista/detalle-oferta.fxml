@@ -44,7 +44,7 @@
         <Label fx:id="lblDescripcion" wrapText="true" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
     </GridPane>
 
-    <!-- Entrevistas y notas, en paneles que se pueden plegar -->
+    <!-- Entrevistas, notas y contactos, en paneles que se pueden plegar -->
     <Accordion fx:id="acordeon">
         <panes>
             <TitledPane fx:id="panelEntrevistas" text="Entrevistas">
@@ -95,6 +95,22 @@
                         <Button fx:id="btnGuardarNota" text="Guardar nota" onAction="#guardarNota" styleClass="boton-principal"/>
                     </HBox>
                 </VBox>
+            </TitledPane>
+            <TitledPane fx:id="panelContactos" text="Contactos en la empresa">
+                <TableView fx:id="tablaContactos" prefHeight="180.0">
+                    <placeholder>
+                        <Label text="No tienes contactos en esta empresa. Añádelos en la pantalla Contactos."/>
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colNombreContacto" text="Nombre" prefWidth="140.0"/>
+                        <TableColumn fx:id="colPuestoContacto" text="Puesto" prefWidth="130.0"/>
+                        <TableColumn fx:id="colEmailContacto" text="Email" prefWidth="160.0"/>
+                        <TableColumn fx:id="colTelefonoContacto" text="Teléfono" prefWidth="100.0"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
             </TitledPane>
         </panes>
     </Accordion>

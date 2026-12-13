@@ -15,5 +15,6 @@
         <mapping class="candidaturas.modelo.Oferta"/>
         <mapping class="candidaturas.modelo.Entrevista"/>
         <mapping class="candidaturas.modelo.Nota"/>
+        <mapping class="candidaturas.modelo.Contacto"/>
     </session-factory>
 </hibernate-configuration>

@@ -68,7 +68,7 @@ public class EmpresaDAO {
     }
 
     /**
-     * Borra una empresa. Si tiene ofertas asociadas MySQL no deja borrarla
+     * Borra una empresa. Si tiene ofertas o contactos asociados MySQL no deja borrarla
      * por la clave foranea y se lanza una PersistenceException.
      *
      * @param id id de la empresa

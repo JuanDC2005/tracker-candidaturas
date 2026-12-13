@@ -37,6 +37,10 @@ public class Empresa {
     @OneToMany(mappedBy = "empresa")
     private List<Oferta> ofertas = new ArrayList<>();
 
+    /** Contactos que trabajan en la empresa. */
+    @OneToMany(mappedBy = "empresaActual")
+    private List<Contacto> contactos = new ArrayList<>();
+
     public Empresa() {}
 
     public Empresa(Integer id, String nombre, String sector, String web, LocalDate fechaRegistro) {
@@ -54,6 +58,7 @@ public class Empresa {
     public LocalDate getFechaRegistro() { return fechaRegistro; }
     public int getNumOfertas() { return numOfertas; }
     public List<Oferta> getOfertas() { return ofertas; }
+    public List<Contacto> getContactos() { return contactos; }
 
     public void setId(Integer id) { this.id = id; }
     public void setNombre(String nombre) { this.nombre = nombre; }
