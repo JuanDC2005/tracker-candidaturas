@@ -3,6 +3,7 @@ package candidaturas.bd;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -10,13 +11,12 @@ import java.sql.Statement;
 import java.util.Properties;
 
 /**
- * Clase que se encarga de abrir conexiones con la base de datos SQLite.
- * La URL se lee del archivo config.properties.
+ * Abre conexiones JDBC con MySQL para los DAO que todavia no usan Hibernate.
+ * Los datos de conexion se leen del archivo config.properties.
  */
 public class Conexion {
 
     private static final String ARCHIVO_CONFIG = "config.properties";
-    private static String url;
 
     /**
      * Devuelve una conexion nueva a la base de datos.
@@ -26,43 +26,36 @@ public class Conexion {
      * @throws SQLException si no se puede conectar
      */
     public static Connection getConexion() throws SQLException {
-        if (url == null) {
-            url = leerUrl();
+        Properties props = new Properties();
+        try (FileInputStream fis = new FileInputStream(ARCHIVO_CONFIG)) {
+            props.load(fis);
+        } catch (IOException e) {
+            throw new SQLException("No se puede leer " + ARCHIVO_CONFIG, e);
         }
-        Connection con = DriverManager.getConnection(url);
-        // En SQLite las claves foraneas vienen desactivadas por defecto
-        try (Statement st = con.createStatement()) {
-            st.execute("PRAGMA foreign_keys = ON");
-        }
-        return con;
+        return DriverManager.getConnection(
+                props.getProperty("hibernate.connection.url"),
+                props.getProperty("hibernate.connection.username"),
+                props.getProperty("hibernate.connection.password"));
     }
 
     /**
-     * Crea las tablas si no existen ejecutando el script schema.sql.
+     * Crea las tablas que falten ejecutando el script schema.sql.
+     *
+     * @throws SQLException si falla la conexion o el script
      */
-    public static void crearTablas() {
+    public static void crearTablas() throws SQLException {
         try (InputStream in = Conexion.class.getResourceAsStream("/schema.sql");
              Connection con = getConexion();
              Statement st = con.createStatement()) {
 
-            String script = new String(in.readAllBytes());
+            String script = new String(in.readAllBytes(), StandardCharsets.UTF_8);
             for (String sentencia : script.split(";")) {
                 if (!sentencia.isBlank()) {
                     st.execute(sentencia);
                 }
             }
-        } catch (IOException | SQLException e) {
-            System.out.println("Error al crear las tablas: " + e.getMessage());
-        }
-    }
-
-    private static String leerUrl() {
-        Properties props = new Properties();
-        try (FileInputStream fis = new FileInputStream(ARCHIVO_CONFIG)) {
-            props.load(fis);
         } catch (IOException e) {
-            System.out.println("No se encuentra " + ARCHIVO_CONFIG + ", se usa la base de datos por defecto");
+            throw new SQLException("No se puede leer schema.sql", e);
         }
-        return props.getProperty("db.url", "jdbc:sqlite:tracker.db");
     }
 }

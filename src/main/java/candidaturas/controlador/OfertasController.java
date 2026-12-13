@@ -5,6 +5,7 @@ import candidaturas.dao.ImportadorCSV;
 import candidaturas.dao.OfertaDAO;
 import candidaturas.modelo.Empresa;
 import candidaturas.modelo.Oferta;
+import jakarta.persistence.PersistenceException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -143,7 +144,7 @@ public class OfertasController {
             ofertas.setAll(ofertaDAO.filtrar(txtBuscar.getText(), idEmpresa, cbEstado.getValue(),
                     salarioMin, dpDesde.getValue(), dpHasta.getValue()));
             actualizarContadores();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se pudieron cargar las candidaturas", e.getMessage());
         }
     }
@@ -204,7 +205,7 @@ public class OfertasController {
             Alert info = new Alert(Alert.AlertType.INFORMATION, "Se han importado " + total + " candidaturas.");
             info.setHeaderText("Importacion terminada");
             info.showAndWait();
-        } catch (SQLException | IllegalArgumentException e) {
+        } catch (PersistenceException | IllegalArgumentException e) {
             mostrarError("Error al importar el CSV", e.getMessage());
         }
     }
@@ -247,7 +248,7 @@ public class OfertasController {
         try {
             ofertaDAO.borrar(seleccionada.getId());
             cargarOfertas();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se pudo borrar la candidatura", e.getMessage());
         }
     }
@@ -263,7 +264,7 @@ public class OfertasController {
             ofertaDAO.cambiarEstado(oferta.getId(), nuevoEstado);
             oferta.setEstado(nuevoEstado);
             actualizarContadores();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se pudo cambiar el estado", e.getMessage());
         }
     }

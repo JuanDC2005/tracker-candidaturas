@@ -4,6 +4,7 @@ import candidaturas.dao.EmpresaDAO;
 import candidaturas.dao.OfertaDAO;
 import candidaturas.modelo.Empresa;
 import candidaturas.modelo.Oferta;
+import jakarta.persistence.PersistenceException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -158,7 +159,7 @@ public class FormularioOfertaController {
             }
             guardado = true;
             cerrar();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             lblError.setText("Error al guardar: " + e.getMessage());
         }
     }
