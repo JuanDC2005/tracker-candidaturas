@@ -1,5 +1,6 @@
 package candidaturas.modelo;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,9 +8,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Candidatura a una oferta de empleo. Desde la v2 la empresa es un objeto.
@@ -41,13 +45,14 @@ public class Oferta {
 
     private Double salario;
 
-    @Column(columnDefinition = "TEXT")
-    private String notas;
+    /** Notas de la oferta. Con cascade ALL se guardan y se borran junto con ella. */
+    @OneToMany(mappedBy = "oferta", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Nota> notas = new ArrayList<>();
 
     public Oferta() {}
 
     public Oferta(Integer id, String titulo, Empresa empresa, String estado, LocalDate fechaPostulacion,
-                  String enlace, String descripcion, Double salario, String notas) {
+                  String enlace, String descripcion, Double salario) {
         this.id = id;
         this.titulo = titulo;
         this.empresa = empresa;
@@ -56,7 +61,6 @@ public class Oferta {
         this.enlace = enlace;
         this.descripcion = descripcion;
         this.salario = salario;
-        this.notas = notas;
     }
 
     public Integer getId() { return id; }
@@ -67,7 +71,7 @@ public class Oferta {
     public String getEnlace() { return enlace; }
     public String getDescripcion() { return descripcion; }
     public Double getSalario() { return salario; }
-    public String getNotas() { return notas; }
+    public List<Nota> getNotas() { return notas; }
 
     public void setId(Integer id) { this.id = id; }
     public void setTitulo(String titulo) { this.titulo = titulo; }
@@ -77,7 +81,16 @@ public class Oferta {
     public void setEnlace(String enlace) { this.enlace = enlace; }
     public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
     public void setSalario(Double salario) { this.salario = salario; }
-    public void setNotas(String notas) { this.notas = notas; }
+
+    /**
+     * Anade una nota y la enlaza con esta oferta, para que los dos lados coincidan.
+     *
+     * @param nota nota nueva
+     */
+    public void addNota(Nota nota) {
+        nota.setOferta(this);
+        notas.add(nota);
+    }
 
     /**
      * Nombre de la empresa, para mostrarlo en la tabla.

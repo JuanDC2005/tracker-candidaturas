@@ -49,8 +49,6 @@
         <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
         <Label text="Fecha" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
         <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-        <Label text="Notas" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <TextArea fx:id="txtNotas" prefRowCount="3" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
     </GridPane>
 
     <Label fx:id="lblError" styleClass="texto-error" wrapText="true"/>

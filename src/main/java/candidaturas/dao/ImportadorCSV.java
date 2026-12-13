@@ -4,6 +4,7 @@ import candidaturas.Candidatura;
 import candidaturas.GestorArchivos;
 import candidaturas.bd.HibernateUtil;
 import candidaturas.modelo.Empresa;
+import candidaturas.modelo.Nota;
 import candidaturas.modelo.Oferta;
 import org.hibernate.Session;
 
@@ -37,8 +38,12 @@ public class ImportadorCSV {
         HibernateUtil.getSessionFactory().inTransaction(session -> {
             for (Candidatura c : candidaturas) {
                 Empresa empresa = buscarOCrearEmpresa(session, c.getEmpresa());
-                session.persist(new Oferta(null, c.getTitulo(), empresa, c.getEstado(),
-                        convertirFecha(c.getFechaPostulacion()), c.getEnlace(), null, null, c.getNotas()));
+                Oferta oferta = new Oferta(null, c.getTitulo(), empresa, c.getEstado(),
+                        convertirFecha(c.getFechaPostulacion()), c.getEnlace(), null, null);
+                if (c.getNotas() != null && !c.getNotas().isBlank()) {
+                    oferta.addNota(new Nota(oferta, c.getNotas(), LocalDate.now()));
+                }
+                session.persist(oferta);
             }
         });
         return candidaturas.size();

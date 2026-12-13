@@ -34,7 +34,6 @@ public class FormularioOfertaController {
     @FXML private TextArea txtDescripcion;
     @FXML private ComboBox<String> cbEstado;
     @FXML private DatePicker dpFecha;
-    @FXML private TextArea txtNotas;
     @FXML private Label lblError;
 
     private final OfertaDAO ofertaDAO = new OfertaDAO();
@@ -105,7 +104,6 @@ public class FormularioOfertaController {
         txtDescripcion.setText(oferta.getDescripcion());
         cbEstado.setValue(oferta.getEstado());
         dpFecha.setValue(oferta.getFechaPostulacion());
-        txtNotas.setText(oferta.getNotas());
     }
 
     @FXML
@@ -143,7 +141,7 @@ public class FormularioOfertaController {
         try {
             if (oferta == null) {
                 Oferta nueva = new Oferta(null, titulo, cbEmpresa.getValue(), cbEstado.getValue(), dpFecha.getValue(),
-                        enlace, txtDescripcion.getText(), salario, txtNotas.getText());
+                        enlace, txtDescripcion.getText(), salario);
                 ofertaDAO.insertar(nueva);
             } else {
                 oferta.setTitulo(titulo);
@@ -153,7 +151,6 @@ public class FormularioOfertaController {
                 oferta.setEnlace(enlace);
                 oferta.setDescripcion(txtDescripcion.getText());
                 oferta.setSalario(salario);
-                oferta.setNotas(txtNotas.getText());
                 ofertaDAO.actualizar(oferta);
             }
             guardado = true;

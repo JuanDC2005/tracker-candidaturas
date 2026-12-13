@@ -1,14 +1,19 @@
 package candidaturas.controlador;
 
 import candidaturas.dao.EntrevistaDAO;
+import candidaturas.dao.NotaDAO;
 import candidaturas.modelo.Entrevista;
+import candidaturas.modelo.Nota;
 import candidaturas.modelo.Oferta;
+import jakarta.persistence.PersistenceException;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Accordion;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -16,6 +21,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TitledPane;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
@@ -29,7 +35,7 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * Controlador de la ventana de detalle de una candidatura.
- * Muestra todos los datos de la oferta y la lista de sus entrevistas.
+ * Muestra todos los datos de la oferta, sus entrevistas y sus notas.
  */
 public class DetalleOfertaController {
 
@@ -43,8 +49,8 @@ public class DetalleOfertaController {
     @FXML private Label lblEnlace;
     @FXML private Label lblSector;
     @FXML private Label lblDescripcion;
-    @FXML private Label lblNotas;
 
+    @FXML private Accordion acordeon;
     @FXML private TitledPane panelEntrevistas;
     @FXML private TableView<Entrevista> tablaEntrevistas;
     @FXML private TableColumn<Entrevista, LocalDate> colFecha;
@@ -54,8 +60,20 @@ public class DetalleOfertaController {
     @FXML private Button btnEditarEntrevista;
     @FXML private Button btnBorrarEntrevista;
 
+    @FXML private TitledPane panelNotas;
+    @FXML private TableView<Nota> tablaNotas;
+    @FXML private TableColumn<Nota, LocalDate> colFechaNota;
+    @FXML private TableColumn<Nota, String> colContenido;
+    @FXML private Label lblNota;
+    @FXML private TextArea txtNota;
+    @FXML private Button btnGuardarNota;
+    @FXML private Button btnCancelarNota;
+    @FXML private Button btnBorrarNota;
+
     private final EntrevistaDAO entrevistaDAO = new EntrevistaDAO();
     private final ObservableList<Entrevista> entrevistas = FXCollections.observableArrayList();
+    private final NotaDAO notaDAO = new NotaDAO();
+    private final ObservableList<Nota> notas = FXCollections.observableArrayList();
 
     private Oferta oferta;
 
@@ -94,13 +112,7 @@ public class DetalleOfertaController {
         colResultado.setCellValueFactory(new PropertyValueFactory<>("resultado"));
         colNotas.setCellValueFactory(new PropertyValueFactory<>("notas"));
 
-        colFecha.setCellFactory(col -> new TableCell<>() {
-            @Override
-            protected void updateItem(LocalDate fecha, boolean vacia) {
-                super.updateItem(fecha, vacia);
-                setText(vacia || fecha == null ? null : fecha.format(FORMATO_FECHA));
-            }
-        });
+        colFecha.setCellFactory(col -> new CeldaFecha<>());
 
         tablaEntrevistas.setItems(entrevistas);
 
@@ -113,6 +125,34 @@ public class DetalleOfertaController {
             if (e.getClickCount() == 2) {
                 editarEntrevista();
             }
+        });
+
+        prepararNotas();
+        acordeon.setExpandedPane(panelEntrevistas);
+    }
+
+    /**
+     * Prepara la tabla de notas y enlaza el titulo y los botones con los datos.
+     */
+    private void prepararNotas() {
+        colFechaNota.setCellValueFactory(new PropertyValueFactory<>("fecha"));
+        colFechaNota.setCellFactory(col -> new CeldaFecha<>());
+        colContenido.setCellValueFactory(new PropertyValueFactory<>("contenido"));
+        tablaNotas.setItems(notas);
+
+        // El titulo del panel se actualiza solo cuando cambia la lista
+        panelNotas.textProperty().bind(Bindings.size(notas).asString("Notas (%d)"));
+
+        var sinSeleccion = tablaNotas.getSelectionModel().selectedItemProperty().isNull();
+        btnBorrarNota.disableProperty().bind(sinSeleccion);
+        btnCancelarNota.disableProperty().bind(sinSeleccion);
+        btnGuardarNota.disableProperty().bind(Bindings.createBooleanBinding(
+                () -> txtNota.getText() == null || txtNota.getText().isBlank(), txtNota.textProperty()));
+
+        // Al seleccionar una nota se carga en el cuadro de texto para editarla
+        tablaNotas.getSelectionModel().selectedItemProperty().addListener((obs, antes, ahora) -> {
+            lblNota.setText(ahora == null ? "Nueva nota" : "Editar nota");
+            txtNota.setText(ahora == null ? "" : ahora.getContenido());
         });
     }
 
@@ -128,9 +168,9 @@ public class DetalleOfertaController {
         lblEnlace.setText(textoOGuion(oferta.getEnlace()));
         lblSector.setText(oferta.getEmpresa() != null ? textoOGuion(oferta.getEmpresa().getSector()) : "-");
         lblDescripcion.setText(textoOGuion(oferta.getDescripcion()));
-        lblNotas.setText(textoOGuion(oferta.getNotas()));
 
         cargarEntrevistas();
+        cargarNotas();
     }
 
     private String textoOGuion(String texto) {
@@ -180,6 +220,58 @@ public class DetalleOfertaController {
         }
     }
 
+    private void cargarNotas() {
+        try {
+            notas.setAll(notaDAO.listarPorOferta(oferta.getId()));
+        } catch (PersistenceException e) {
+            mostrarError("No se pudieron cargar las notas", e.getMessage());
+        }
+    }
+
+    @FXML
+    private void guardarNota() {
+        String contenido = txtNota.getText().trim();
+        Nota seleccionada = tablaNotas.getSelectionModel().getSelectedItem();
+        try {
+            if (seleccionada == null) {
+                notaDAO.insertar(new Nota(oferta, contenido, LocalDate.now()));
+            } else {
+                seleccionada.setContenido(contenido);
+                notaDAO.actualizar(seleccionada);
+            }
+            limpiarNota();
+            cargarNotas();
+        } catch (PersistenceException e) {
+            mostrarError("No se pudo guardar la nota", e.getMessage());
+        }
+    }
+
+    @FXML
+    private void limpiarNota() {
+        tablaNotas.getSelectionModel().clearSelection();
+        txtNota.clear();
+    }
+
+    @FXML
+    private void borrarNota() {
+        Nota seleccionada = tablaNotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            return;
+        }
+        Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION, "Se borrará la nota seleccionada.");
+        confirmar.setHeaderText("¿Borrar nota?");
+        if (confirmar.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+        try {
+            notaDAO.borrar(seleccionada.getId());
+            limpiarNota();
+            cargarNotas();
+        } catch (PersistenceException e) {
+            mostrarError("No se pudo borrar la nota", e.getMessage());
+        }
+    }
+
     @FXML
     private void cerrar() {
         ((Stage) ventana()).close();
@@ -193,5 +285,16 @@ public class DetalleOfertaController {
         Alert alerta = new Alert(Alert.AlertType.ERROR, mensaje);
         alerta.setHeaderText(cabecera);
         alerta.showAndWait();
+    }
+
+    /**
+     * Celda que muestra una fecha con el formato dd/MM/yyyy.
+     */
+    private static class CeldaFecha<T> extends TableCell<T, LocalDate> {
+        @Override
+        protected void updateItem(LocalDate fecha, boolean vacia) {
+            super.updateItem(fecha, vacia);
+            setText(vacia || fecha == null ? null : fecha.format(FORMATO_FECHA));
+        }
     }
 }
