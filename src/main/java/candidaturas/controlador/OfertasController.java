@@ -23,7 +23,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.FileChooser;
 
 import java.io.File;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -127,7 +126,7 @@ public class OfertasController {
     private void cargarEmpresasFiltro() {
         try {
             cbEmpresa.getItems().setAll(empresaDAO.listar());
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se pudieron cargar las empresas", e.getMessage());
         }
     }

@@ -2,6 +2,7 @@ package candidaturas.controlador;
 
 import candidaturas.dao.EmpresaDAO;
 import candidaturas.modelo.Empresa;
+import jakarta.persistence.PersistenceException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -15,7 +16,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -69,7 +69,7 @@ public class EmpresasController {
     private void cargarEmpresas() {
         try {
             empresas.setAll(empresaDAO.listar());
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se pudieron cargar las empresas", e.getMessage());
         }
     }
@@ -121,7 +121,7 @@ public class EmpresasController {
             }
             cargarEmpresas();
             nuevo();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             lblError.setText("Ya existe una empresa con ese nombre o ha fallado la base de datos");
         }
     }
@@ -143,7 +143,7 @@ public class EmpresasController {
             empresaDAO.borrar(seleccionada.getId());
             cargarEmpresas();
             nuevo();
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             mostrarError("No se puede borrar la empresa",
                     "Tiene candidaturas asociadas. Borra primero sus candidaturas.");
         }

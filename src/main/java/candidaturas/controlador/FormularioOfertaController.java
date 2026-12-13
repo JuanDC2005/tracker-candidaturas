@@ -19,7 +19,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import java.time.LocalDate;
 
 /**
@@ -83,7 +82,7 @@ public class FormularioOfertaController {
         dpFecha.setValue(LocalDate.now());
         try {
             cbEmpresa.getItems().setAll(empresaDAO.listar());
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
             lblError.setText("No se pudieron cargar las empresas");
         }
     }
