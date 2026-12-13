@@ -13,6 +13,8 @@ import java.util.Properties;
  */
 public class HibernateUtil {
 
+    /** Las pruebas cambian esta propiedad para usar H2 en lugar de MySQL. */
+    public static final String PROPIEDAD_CONFIG = "tracker.config";
     private static final String ARCHIVO_CONFIG = "config.properties";
     private static SessionFactory sessionFactory;
 
@@ -44,11 +46,12 @@ public class HibernateUtil {
     }
 
     private static Properties leerConfiguracion() {
+        String archivo = System.getProperty(PROPIEDAD_CONFIG, ARCHIVO_CONFIG);
         Properties props = new Properties();
-        try (FileInputStream fis = new FileInputStream(ARCHIVO_CONFIG)) {
+        try (FileInputStream fis = new FileInputStream(archivo)) {
             props.load(fis);
         } catch (IOException e) {
-            throw new IllegalStateException("No se puede leer " + ARCHIVO_CONFIG, e);
+            throw new IllegalStateException("No se puede leer " + archivo, e);
         }
         return props;
     }

@@ -26,13 +26,6 @@ public class GestorArchivos {
             return new ArrayList<>();
         }
     }
-    public static void guardar(List<Candidatura> lista, String ruta) {
-        try {
-            mapper.writer(schema).writeValue(new File(ruta), lista);
-        } catch (Exception e) {
-            System.out.println("Error al guardar: " + e.getMessage());
-        }
-    }
 }
 
 
