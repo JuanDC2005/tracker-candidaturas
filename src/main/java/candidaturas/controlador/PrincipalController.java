@@ -28,6 +28,9 @@ public class PrincipalController {
     @FXML
     private Button btnEmpresas;
 
+    @FXML
+    private Button btnEstadisticas;
+
     /**
      * Al abrir la aplicacion se muestra directamente la pantalla de candidaturas.
      */
@@ -44,6 +47,11 @@ public class PrincipalController {
     @FXML
     private void mostrarEmpresas() {
         mostrarVista("/vista/empresas.fxml", btnEmpresas);
+    }
+
+    @FXML
+    private void mostrarEstadisticas() {
+        mostrarVista("/vista/estadisticas.fxml", btnEstadisticas);
     }
 
     /**

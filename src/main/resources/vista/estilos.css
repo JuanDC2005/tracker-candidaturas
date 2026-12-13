@@ -129,3 +129,13 @@
     -fx-border-color: #DC2626;
     -fx-border-radius: 3;
 }
+
+/* Graficos de la pantalla de estadisticas */
+.chart-bar {
+    -fx-bar-fill: #2563EB;
+}
+
+.chart-title {
+    -fx-font-size: 15px;
+    -fx-text-fill: #475569;
+}
