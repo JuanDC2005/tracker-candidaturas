@@ -1,18 +1,41 @@
 package candidaturas.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Empresa a la que se han enviado candidaturas.
  */
+@Entity
+@Table(name = "empresa")
 public class Empresa {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @Column(nullable = false, unique = true, length = 100)
     private String nombre;
+
     private String sector;
     private String web;
     private LocalDate fechaRegistro;
     /** Numero de candidaturas de la empresa. No es una columna, se calcula con un COUNT. */
+    @Transient
     private int numOfertas;
+
+    /** Ofertas de la empresa. El lado que guarda la relacion es Oferta. */
+    @OneToMany(mappedBy = "empresa")
+    private List<Oferta> ofertas = new ArrayList<>();
 
     public Empresa() {}
 
@@ -30,6 +53,7 @@ public class Empresa {
     public String getWeb() { return web; }
     public LocalDate getFechaRegistro() { return fechaRegistro; }
     public int getNumOfertas() { return numOfertas; }
+    public List<Oferta> getOfertas() { return ofertas; }
 
     public void setId(Integer id) { this.id = id; }
     public void setNombre(String nombre) { this.nombre = nombre; }
